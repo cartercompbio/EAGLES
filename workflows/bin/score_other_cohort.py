@@ -156,11 +156,6 @@ def main():
                 model_performance[ensg]['F_pval'] = ols_results['Prob (F-statistic):']
         except KeyError:
             pass
-        
-    
-
-    
-
             
     if args.outdir == "":
         outbase = ""

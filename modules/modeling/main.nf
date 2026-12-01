@@ -118,6 +118,7 @@ process MULTISCORE {
 
     input:
     tuple path(pgen), path(pvar), path(psam), path(pkl)
+    path(expr)
 
     output:
     path("scores.tsv")
@@ -126,9 +127,7 @@ process MULTISCORE {
     path("model_performance.tsv", optional: true)
 
     script: 
-    def covariates_arg = params.covariates ? "--covariates ${params.covariates}" : ""
-    def expr_arg = params.expr ? "--expr ${params.expr}" : ""
-    def fillna_arg = params.fillna ? "--replace-nan ${params.fillna}" : ""
+    def expr_arg = expr ? "--expr ${expr}" : ""
     """
     python ${projectDir}/bin/score_other_cohort.py  \
         --pgen "${pgen}" \
@@ -136,9 +135,7 @@ process MULTISCORE {
         --psam "${psam}" \
         --pindex "${pkl}" \
         --model-folder ${params.modelfolder} \
-        ${covariates_arg} \
         ${expr_arg} \
-        ${fillna_arg} \
         --outdir ""
     """
 }
