@@ -1,5 +1,5 @@
 
-include { GATHERSNPNAMES; RENAMEVARIANTS; SNPSLICE } from '../modules/preprocessing'
+include { GATHERSNPNAMES; RENAMEVARIANTS; SNPSLICE; PREPROCESSEXPR } from '../modules/preprocessing'
 include { MULTISCORE } from '../modules/modeling'
 workflow {
     model_ch = Channel
@@ -19,6 +19,17 @@ workflow {
 
     pfile_sliced = SNPSLICE(pfile_renamed, snp_ch)
 
-    scores = MULTISCORE(pfile_sliced)
+    if (params.expr) {
+        genes_ch = model_ch
+            .map { tis, ensg, model_file -> ensg }
+            .unique()
+            .collectFile(newLine: true, name: 'model_genes.txt')
+
+        expr_ch = PREPROCESSEXPR(pfile_renamed, file(params.expr), genes_ch)[0]
+    } else {
+        expr_ch = Channel.value([])
+    }
+
+    scores = MULTISCORE(pfile_sliced, expr_ch)
 
 }
