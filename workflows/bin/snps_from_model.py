@@ -1,6 +1,5 @@
 #!/usr/bin/env python
 
-from fit_model import AlleleCount
 import joblib
 import argparse
 
