@@ -30,7 +30,7 @@ nextflow ... -c EAGLES/conf/EAGLES.config
 
 ## Use EAGLES to train models
 ```bash
-conda run -n eagles nextflow EAGLES/workflows/single_gene_scores[_train_only].nf \
+conda run -n eagles nextflow EAGLES/workflows/single_gene_scores_train_only.nf \
     --geneInfo "$geneInfo" \
     --qtltable "$qtltable" \
     --pfile "$pfile" \
